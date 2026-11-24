@@ -1,6 +1,6 @@
 # 🧠 MindLLM: A Subject-Agnostic and Versatile Model for fMRI-to-Text Decoding
 
-This is the official implementation of ICML 2025 paper [MindLLM: A Subject-Agnostic and Versatile Model for fMRI-to-Text Decoding](https://arxiv.org/abs/2502.15786).
+This is a fork of the official implementation of ICML 2025 paper [MindLLM: A Subject-Agnostic and Versatile Model for fMRI-to-Text Decoding](https://arxiv.org/abs/2502.15786). The original github repo is https://github.com/Graph-and-Geometric-Learning/MindLLM.
 
 ![main figure](./assets/teaser.jpg)
 
