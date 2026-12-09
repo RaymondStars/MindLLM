@@ -1709,9 +1709,10 @@ class fMRIInstructionDataModule(LightningDataModule):
             )
 
         if stage == "validate" or stage == "fit":
+            val_data = self.file["val"] if self.file.get("val") else self.file["test"]
             self.val_data = [
                 self.get_data_by_source(
-                    self.file["test"], source, split="val", generate_prompt=True
+                    val_data, source, split="val", generate_prompt=True
                 )
                 for source in self.instruction_dataset.datasets.keys()
             ]

@@ -9,4 +9,7 @@ class WatchModel(Callback):
 
     def on_sanity_check_end(self, trainer: Trainer, pl_module: LightningModule) -> None:
         super().on_fit_start(trainer, pl_module)
-        trainer.logger.watch(pl_module, log="all", log_freq=self.log_freq)
+        logger = trainer.logger
+        watch = getattr(logger, "watch", None)
+        if watch is not None:
+            watch(pl_module, log="all", log_freq=self.log_freq)

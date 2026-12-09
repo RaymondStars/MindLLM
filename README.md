@@ -37,8 +37,7 @@ python main.py group_by_coco=false "subjects=[1,2,3,4,5,6,7]"
 To finetune on downstream tasks (e.g., results in Table 2). For example,
 ```shell
 # COCO QA
-python main.py data.task=coco-qa data.split_val=true early_stop=true checkpoint=/path/to/mindllm-base.ckpt lr=1e-4
+python main.py data.task=coco-qa data.split_val=true early_stop=true checkpoint=./checkpoints/mindllm-base.ckpt lr=1e-4
 
 # A-OKVQA
-python main.py data.batch_size=4 data.task=a-okvqa early_stop=true data.split_val=true checkpoint=mindllm-base.ckpt lr=5e-4
-```
+python main.py data.batch_size=4 data.task=a-okvqa early_stop=true data.split_val=true checkpoint=./checkpoints/mindllm-base.ckpt lr=5e-4

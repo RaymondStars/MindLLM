@@ -1,6 +1,7 @@
 wandb
 outputs
 /data/
+/checkpoints/
 /data
 *.npy
 *.pt

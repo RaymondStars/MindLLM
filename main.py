@@ -16,6 +16,14 @@ logging.basicConfig(level=logging.INFO)
 def main(cfg):
     seed_everything(cfg.seed)
 
+    if cfg.trainer.logger is False:
+        cfg.trainer.callbacks = [
+            callback
+            for callback in cfg.trainer.callbacks
+            if callback.get("_target_")
+            != "lightning.pytorch.callbacks.LearningRateMonitor"
+        ]
+
     if cfg.early_stop:
         cfg.trainer.callbacks.append(
             {
